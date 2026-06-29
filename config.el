@@ -54,7 +54,7 @@
 (setq org-directory "~/org/")
 
 ;; Corfu
-(setq corfu-auto-delay 0.5)
+(setq corfu-auto-delay 0.2)
 (use-package! nerd-icons-corfu
   :after corfu
   :config
@@ -63,7 +63,7 @@
 
 ;; Keybinds
 (map! :leader
-      :desc "save buffer"
+      :desc "Save buffer"
       "b w" #'save-buffer)
 
 
