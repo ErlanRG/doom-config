@@ -1,0 +1,92 @@
+#+title: Doom Emacs Configuration
+#+author: Erlan Rangel
+#+PROPERTY: header-args:emacs-lisp :tangle yes
+
+* Personal Info
+#+begin_src emacs-lisp
+(setq user-full-name "Erlan Rangel"
+      user-mail-address "erlanrangel@gmail.com")
+#+end_src
+
+* Exec Path from Shell
+#+begin_src emacs-lisp
+(use-package! exec-path-from-shell
+  :config
+  (exec-path-from-shell-initialize)
+  (exec-path-from-shell-copy-env "SSH_AUTH_SOCK"))
+#+end_src
+
+* Fonts
+#+begin_src emacs-lisp
+(setq doom-font (font-spec :family "Iosevka Nerd Font Mono" :size 15 :weight 'medium)
+      doom-variable-pitch-font (font-spec :family "JetBrains Mono" :size 15))
+#+end_src
+
+* Theme
+#+begin_src emacs-lisp
+(setq doom-theme 'doom-tokyo-night)
+(setq doom-themes-enable-bold t)
+(setq doom-themes-enable-italic t)
+#+end_src
+
+* UI / Editor Behavior
+#+begin_src emacs-lisp
+(setq display-line-numbers-type 'relative)
+(setq scroll-margin 8)
+#+end_src
+
+* Evil
+#+begin_src emacs-lisp
+(setq evil-escape-key-sequence "jk")
+(setq evil-escape-delay 0.2)
+#+end_src
+
+* Org
+#+begin_src emacs-lisp
+(after! org
+  (setq org-directory "~/org")
+  (require 'org-bullets)
+  (add-hook 'org-mode-hook (lambda() (org-bullets-mode 1))))
+
+(setq org-roam-capture-templates
+      '(("d" "default" plain "%?"
+         :target (file+head "%<%Y%m%d%H%M%S>-${slug}.org"
+                            "#+title: ${title}\n")
+         :unnarrowed t)
+
+        ("g" "encrypted" plain "%?"
+         :target (file+head "${slug}.org.gpg"
+                            "#+title: ${title}\n")
+         :unnarrowed t)))
+#+end_src
+
+* Keybindings
+** Open org directory
+#+begin_src emacs-lisp
+(map! :leader
+      :desc "Open org directory"
+      "f o"
+      (cmd! (dired "~/org")))
+#+end_src
+
+** Save buffer
+#+begin_src emacs-lisp
+(map! :leader
+      :desc "Save buffer"
+      "b w" #'save-buffer)
+#+end_src
+
+* Corfu
+#+begin_src emacs-lisp
+(setq corfu-auto-delay 0.2)
+(use-package! nerd-icons-corfu
+  :after corfu
+  :config
+  (add-to-list 'corfu-margin-formatters
+               #'nerd-icons-corfu-formatter))
+#+end_src
+
+* LSP (Eglot)
+#+begin_src emacs-lisp
+(add-to-list 'exec-path (expand-file-name "~/.local/share/nvim/mason/bin"))
+#+end_src
